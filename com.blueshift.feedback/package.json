@@ -3,7 +3,7 @@
   "displayName": "BlueShift",
   "version": "0.1.0",
   "unity": "6000.3",
-  "description": "Feedback visuel piloté par la vitesse, les chocs ou le temps : déformation (scale et mesh), étirement, écrasement, tremblement, battement de cœur, et modification de matériaux (couleur, émission).",
+  "description": "Feedback visuel piloté par la vitesse ou les chocs : étirement et écrasement de l'objet (highlight de transform), animation de matériaux (couleur, émission) et son d'impact. Tout se règle dans l'Inspector.",
   "keywords": [
     "feedback",
     "juice",

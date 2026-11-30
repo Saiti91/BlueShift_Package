@@ -18,11 +18,8 @@ namespace BlueShift.Feedback
         [Tooltip("Enfant déformé et coloré. Si vide, cherche un enfant nommé \"Visual\".")]
         [SerializeField] Transform visual;
 
-        [Tooltip("Preset optionnel. S'il est renseigné, ses signaux et sorties remplacent les listes locales au démarrage.")]
-        [SerializeField] FeedbackProfile profile;
-
         [SerializeField] List<Signal> signals = new List<Signal>();
-        [SerializeReference] List<FeedbackOutput> outputs = new List<FeedbackOutput>();
+        [SerializeReference, SubclassSelector] List<FeedbackOutput> outputs = new List<FeedbackOutput>();
 
         [Tooltip("Appelé à chaque Trigger, avec le nom de la sortie et l'intensité.")]
         public UnityEvent<string, float> onTriggered = new UnityEvent<string, float>();
@@ -41,7 +38,6 @@ namespace BlueShift.Feedback
         {
             // TODO [T3] Résoudre visual (champ, sinon enfant "Visual", sinon avertissement + transform).
             // TODO [T3] Avertir si visual == transform (le collider serait déformé).
-            // TODO [T17] Si profile != null : copier (cloner) ses signaux et sorties.
             // TODO [T3] Récupérer le Rigidbody, remplir _signalsByName, créer les appliers nécessaires
             //           selon le type des sorties, appeler Initialize partout.
             _body = GetComponent<Rigidbody>();

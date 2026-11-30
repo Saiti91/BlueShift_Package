@@ -14,8 +14,8 @@ namespace BlueShift.Feedback
         [Tooltip("Nom utilisé par les sorties et par l'API (ex. \"Vitesse\").")]
         public string name = "Signal";
 
-        [SerializeReference] public ISignalSource source;
-        [SerializeReference] public List<IValueMapping> mappings = new List<IValueMapping>();
+        [SerializeReference, SubclassSelector] public ISignalSource source;
+        [SerializeReference, SubclassSelector] public List<IValueMapping> mappings = new List<IValueMapping>();
 
         /// <summary>Valeur après mappings, lue par les sorties.</summary>
         public float Value { get; private set; }

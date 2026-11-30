@@ -50,7 +50,7 @@ namespace BlueShift.Feedback
         {
             // TODO [T3] _deformation = deformation * _deformation.
             // NB : un transform ne sait pas étirer en biais : on oriente le Visual vers la direction
-            // puis on étire sur Z. Ce cas sera vraiment exact en mode mesh (T13).
+            // puis on étire sur Z. Un étirement exact en biais demandera le mode mesh (v0.2).
         }
 
         /// <summary>Ajoute un décalage de position (tremblement).</summary>

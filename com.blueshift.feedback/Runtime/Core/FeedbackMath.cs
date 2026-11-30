@@ -48,7 +48,7 @@ namespace BlueShift.Feedback
         /// Principe : on tourne pour amener la direction sur Z, on étire sur Z avec AxisScale,
         /// puis on tourne en sens inverse (r * s * rInv).
         /// Si la direction est nulle ou quasi nulle (objet immobile), renvoie l'identité : aucun changement.
-        /// Utilisée pour AxisMode.Velocity et par le MeshApplier (phase 5).
+        /// Utilisée pour AxisMode.Velocity.
         /// </summary>
         /// <param name="direction">Direction d'étirement, dans l'espace local du Visual. Sa longueur n'a pas d'importance.</param>
         /// <param name="factor">Facteur d'étirement le long de la direction : 1 = neutre, 2 = deux fois plus long.</param>

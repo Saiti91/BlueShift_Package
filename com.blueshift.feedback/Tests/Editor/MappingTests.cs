@@ -21,11 +21,5 @@ namespace BlueShift.Feedback.Editor.Tests
         {
             Assert.Ignore("TODO [T6]");
         }
-
-        [Test]
-        public void Smoothing_ConvergesToInput()
-        {
-            Assert.Ignore("TODO [T6]");
-        }
     }
 }
