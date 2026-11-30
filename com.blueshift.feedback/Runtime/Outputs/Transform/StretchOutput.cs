@@ -16,7 +16,8 @@ namespace BlueShift.Feedback
 
         public override void Apply(float value, Vector3 direction, in FeedbackContext ctx, FeedbackAppliers appliers)
         {
-            // TODO [T8] factor = min(1 + value * amount, maxFactor) ; ApplyFactor(factor, direction, appliers).
+            float factor = Mathf.Min(1f + value * amount, maxFactor);
+            ApplyFactor(factor, direction, appliers);
         }
     }
 }

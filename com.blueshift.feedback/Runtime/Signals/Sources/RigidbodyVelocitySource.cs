@@ -18,13 +18,29 @@ namespace BlueShift.Feedback
 
         public void Initialize(in FeedbackContext ctx)
         {
-            // TODO [T4] Avertir si ctx.Body est null (objet sans Rigidbody : utiliser FrameDeltaSource).
+            if(ctx.Body==null)
+            {
+                Debug.LogWarning(
+                    $"[BlueShift] {ctx.Root.name} : RigidbodyVelocitySource n'a pas trouvé de Rigidbody sur la racine. " +
+                    "Le signal restera à 0. Ajoutez un Rigidbody ou utilisez FrameDeltaSource pour un objet sans physique.",
+                    ctx.Root);
+            }
         }
 
         public void Sample(in FeedbackContext ctx)
         {
-            // TODO [T4] Value = ctx.Body.linearVelocity.magnitude ; Direction = vitesse normalisée.
-            // TODO [T4] Garder la dernière direction connue quand la vitesse est quasi nulle.
+            if(ctx.Body==null) return;
+            Vector3 velocity = ctx.Body.linearVelocity;
+            if(localSpace)
+            {
+                velocity = ctx.Root.InverseTransformDirection(velocity);
+            }
+            Value = velocity.magnitude;
+            // Vitesse quasi nulle => on garde la dernière direction connue.
+            if (velocity.sqrMagnitude>0.0001f)
+            {
+                Direction = velocity.normalized;
+            }
         }
 
         public void Reset()

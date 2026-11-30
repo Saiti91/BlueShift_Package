@@ -208,8 +208,7 @@ MonoBehaviour:
   - name: Vitesse
     source:
       rid: 1957875758393458700
-    mappings:
-    - rid: 1957875758393458701
+    mappings: []
   outputs:
   - rid: 1957875758393458696
   - rid: 1957875758393458698
@@ -226,7 +225,7 @@ MonoBehaviour:
         signal: Vitesse
         enabled: 1
         weight: 1
-        axis: 4
+        axis: 2
         preserveVolume: 1
         amount: 0.05
         maxFactor: 2
@@ -246,9 +245,3 @@ MonoBehaviour:
       type: {class: RigidbodyVelocitySource, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
       data:
         localSpace: 0
-    - rid: 1957875758393458701
-      type: {class: NormalizeMapping, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
-      data:
-        min: 0
-        max: 10
-        clamp: 1

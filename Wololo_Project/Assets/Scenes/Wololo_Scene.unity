@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87ae811392063864e9f45f798217d812, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  m_BallPrefab: {fileID: 8501337996661007260, guid: 5ddd961228957024783c32c6dddc12f6, type: 3}
+  m_BallPrefab: {fileID: 8501337996661007260, guid: ed6753ddfbcafe241b2e195d54d4b5e0, type: 3}
   ShootingForce: 50
 --- !u!114 &52562654
 MonoBehaviour:
@@ -395,7 +395,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.15051465, y: -0.6909019, z: 0.15051465, w: 0.6909019}
-  m_LocalPosition: {x: 8.87, y: 5.13, z: -2.55}
+  m_LocalPosition: {x: 3.66, y: 3.78, z: -7.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
