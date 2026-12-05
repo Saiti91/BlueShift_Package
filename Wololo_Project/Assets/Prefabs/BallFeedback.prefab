@@ -209,9 +209,15 @@ MonoBehaviour:
     source:
       rid: 1957875758393458700
     mappings: []
+  - name: Choc
+    source:
+      rid: 1957875758393458702
+    mappings:
+    - rid: 1957875758393458706
   outputs:
   - rid: 1957875758393458696
   - rid: 1957875758393458698
+  - rid: 1957875758393458704
   onTriggered:
     m_PersistentCalls:
       m_Calls: []
@@ -221,11 +227,11 @@ MonoBehaviour:
     - rid: 1957875758393458696
       type: {class: StretchOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
       data:
-        name: Strech
+        name: Stretch
         signal: Vitesse
         enabled: 1
         weight: 1
-        axis: 2
+        axis: 4
         preserveVolume: 1
         amount: 0.05
         maxFactor: 2
@@ -233,10 +239,10 @@ MonoBehaviour:
       type: {class: SquashOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
       data:
         name: Squash
-        signal: 
+        signal: Choc
         enabled: 1
         weight: 1
-        axis: 2
+        axis: 4
         preserveVolume: 1
         maxSquash: 0.5
         amount: 0.05
@@ -245,3 +251,27 @@ MonoBehaviour:
       type: {class: RigidbodyVelocitySource, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
       data:
         localSpace: 0
+    - rid: 1957875758393458702
+      type: {class: ImpactSource, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        usePhysics: 1
+    - rid: 1957875758393458706
+      type: {class: ThresholdMapping, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        threshold: 1
+        subtract: 1
+    - rid: 1957875758393458704
+      type: {class: ImpactSoundOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        name: Son
+        signal: Choc
+        enabled: 1
+        weight: 1
+        clips:
+        - {fileID: 8300000, guid: bac8cd057cae4d2fbff908360af44235, type: 3}
+        - {fileID: 8300000, guid: 5c85c62c19734517b3173f2666763db3, type: 3}
+        minImpact: 2
+        maxImpact: 15
+        volume: 1
+        pitchVariation: 0.1
+        cooldown: 0.1

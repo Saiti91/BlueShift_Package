@@ -32,6 +32,8 @@ public class BallSpawnScript : MonoBehaviour
         GameObject ball = Instantiate(m_BallPrefab, transform.position, transform.rotation);
 
         if (ball.TryGetComponent<Rigidbody>(out var rb))
-            rb.AddForce(transform.forward * -ShootingForce, ForceMode.Impulse);
+            // Vitesse donnée tout de suite (pas d'impulsion au pas physique suivant) :
+            // sinon ImpactSource verrait le tir comme un choc. Masse 1 : même vitesse qu'avant.
+            rb.linearVelocity = transform.forward * -ShootingForce;
     }
 }
