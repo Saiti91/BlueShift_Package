@@ -2,7 +2,7 @@
   "name": "com.blueshift.feedback",
   "displayName": "BlueShift",
   "version": "0.1.0",
-  "unity": "6000.3",
+  "unity": "6000.0",
   "description": "Feedback visuel piloté par la vitesse ou les chocs : étirement et écrasement de l'objet (highlight de transform), animation de matériaux (couleur, émission) et son d'impact. Tout se règle dans l'Inspector.",
   "keywords": [
     "feedback",
@@ -14,6 +14,19 @@
     "animation"
   ],
   "author": {
-    "name": "BlueShift"
-  }
+    "name": "Stéphane Vella, Aymeric (BlueShift)",
+    "url": "https://github.com/Saiti91/BlueShift_Package"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.audio": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Balls",
+      "description": "Scène de démo (URP) : des balles lancées en boucle s'étirent avec leur vitesse, s'écrasent et font du bruit au rebond.",
+      "path": "Samples~/Balls"
+    }
+  ]
 }

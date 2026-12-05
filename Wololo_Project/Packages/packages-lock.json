@@ -4,7 +4,10 @@
       "version": "file:../../com.blueshift.feedback",
       "depth": 0,
       "source": "local",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.modules.audio": "1.0.0"
+      }
     },
     "com.unity.ai.navigation": {
       "version": "2.0.14",
