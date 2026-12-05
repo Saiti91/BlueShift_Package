@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7480154326430609578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4914628178836570078}
+  - component: {fileID: 2537701669756859605}
+  - component: {fileID: 5599649937021855444}
+  m_Layer: 0
+  m_Name: Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4914628178836570078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7480154326430609578}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7718817018860939751}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &2537701669756859605
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7480154326430609578}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &5599649937021855444
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7480154326430609578}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: c4c722235b47ef949950d523d201eba9, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8501337996661007260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7718817018860939751}
+  - component: {fileID: 352537713082473410}
+  m_Layer: 0
+  m_Name: NoRigidbodyCube
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7718817018860939751
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8501337996661007260}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -4.440892e-16, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 4914628178836570078}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &352537713082473410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8501337996661007260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d061386049148845a8b105dc7d50b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BlueShift.Feedback::BlueShift.Feedback.FeedbackController
+  visual: {fileID: 4914628178836570078}
+  signals:
+  - name: Vitesse
+    source:
+      rid: 100
+    mappings: []
+  - name: Choc
+    source:
+      rid: 101
+    mappings:
+    - rid: 102
+  outputs:
+  - rid: 200
+  - rid: 201
+  - rid: 202
+  - rid: 203
+  onTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 100
+      type: {class: FrameDeltaSource, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        sampleCount: 5
+    - rid: 101
+      type: {class: ImpactSource, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        usePhysics: 0
+    - rid: 102
+      type: {class: ThresholdMapping, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        threshold: 1
+        subtract: 1
+    - rid: 200
+      type: {class: StretchOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        name: Stretch
+        signal: Vitesse
+        enabled: 1
+        weight: 1
+        axis: 4
+        preserveVolume: 1
+        amount: 0.1
+        maxFactor: 2
+    - rid: 201
+      type: {class: SquashOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        name: Squash
+        signal: Choc
+        enabled: 1
+        weight: 1
+        axis: 4
+        preserveVolume: 1
+        maxSquash: 0.5
+        amount: 0.05
+        recovery: 4
+    - rid: 202
+      type: {class: ImpactSoundOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        name: Son
+        signal: Choc
+        enabled: 1
+        weight: 1
+        clips:
+        - {fileID: 8300000, guid: bac8cd057cae4d2fbff908360af44235, type: 3}
+        - {fileID: 8300000, guid: 5c85c62c19734517b3173f2666763db3, type: 3}
+        minImpact: 2
+        maxImpact: 15
+        volume: 1
+        pitchVariation: 0.1
+        cooldown: 0.1
+    - rid: 203
+      type: {class: StretchOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        name: SignalInexistant
+        signal: Inexistant
+        enabled: 1
+        weight: 1
+        axis: 1
+        preserveVolume: 1
+        amount: 1
+        maxFactor: 2
