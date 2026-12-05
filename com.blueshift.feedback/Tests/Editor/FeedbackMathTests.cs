@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEngine;
 
 namespace BlueShift.Feedback.Editor.Tests
 {
@@ -7,13 +8,18 @@ namespace BlueShift.Feedback.Editor.Tests
         [Test]
         public void AxisScale_PreserveVolume_KeepsProductAtOne()
         {
-            Assert.Ignore("TODO [T3] x * y * z == 1 à epsilon près.");
+            Vector3 scale = FeedbackMath.AxisScale(AxisMode.Z, 2f, true);
+
+            Assert.AreEqual(2f, scale.z, 0.0001f);
+            Assert.AreEqual(1f, scale.x * scale.y * scale.z, 0.0001f);
         }
 
         [Test]
         public void WeightScale_ZeroWeight_ReturnsNeutral()
         {
-            Assert.Ignore("TODO [T3]");
+            Vector3 scale = FeedbackMath.WeightScale(new Vector3(0.5f, 0.5f, 2f), 0f);
+
+            Assert.AreEqual(Vector3.one, scale);
         }
     }
 }
