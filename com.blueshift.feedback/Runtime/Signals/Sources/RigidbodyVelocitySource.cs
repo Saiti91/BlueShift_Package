@@ -4,14 +4,11 @@ using UnityEngine;
 namespace BlueShift.Feedback
 {
     /// <summary>
-    /// Vitesse du Rigidbody de la racine (m/s). Direction = direction du mouvement.
+    /// Vitesse du Rigidbody de la racine (m/s). Direction = direction du mouvement, en repère monde.
     /// </summary>
     [Serializable]
     public class RigidbodyVelocitySource : ISignalSource
     {
-        [Tooltip("Vrai : vitesse dans le repère local de la racine. Faux : repère monde.")]
-        public bool localSpace;
-
         public float Value { get; private set; }
         public Vector3 Direction { get; private set; }
         public bool UsesPhysicsStep => true;
@@ -31,10 +28,6 @@ namespace BlueShift.Feedback
         {
             if(ctx.Body==null) return;
             Vector3 velocity = ctx.Body.linearVelocity;
-            if(localSpace)
-            {
-                velocity = ctx.Root.InverseTransformDirection(velocity);
-            }
             Value = velocity.magnitude;
             // Vitesse quasi nulle => on garde la dernière direction connue.
             if (velocity.sqrMagnitude>0.0001f)
