@@ -15,7 +15,10 @@ namespace BlueShift.Feedback
 
         public float Map(float input, float deltaTime)
         {
-            // TODO [T6]
+            // Sous le seuil : on ignore (ex. le petit Δv de la gravité à chaque pas).
+            if (input < threshold) return 0f;
+            // Au-dessus : soit on enlève le seuil (la sortie démarre à 0), soit on garde la valeur brute.
+            if (subtract) return input - threshold;
             return input;
         }
 
