@@ -1,6 +1,3 @@
-// Squelette : champs privés pas encore utilisés -> avertissements masqués. Retirer la ligne une fois implémenté.
-#pragma warning disable CS0169, CS0414, CS0649
-
 using UnityEngine;
 
 namespace BlueShift.Feedback
@@ -18,7 +15,11 @@ namespace BlueShift.Feedback
 
         Vector3 _scale = Vector3.one;
         Vector3 _offset;
-        Matrix4x4 _deformation = Matrix4x4.identity;
+
+        // Axe Velocity : direction (monde) vers laquelle on oriente le Visual.
+        // Elle est gardée d'une frame à l'autre : à l'arrêt, l'objet garde sa dernière orientation.
+        Vector3 _direction;
+        float _directionStrength;
 
         public void Initialize(in FeedbackContext ctx)
         {
@@ -36,7 +37,8 @@ namespace BlueShift.Feedback
         {
             _scale = Vector3.one;
             _offset = Vector3.zero;
-            _deformation = Matrix4x4.identity;
+            // -1 : la première direction reçue dans la frame est toujours acceptée.
+            _directionStrength = -1f;
         }
 
         /// <summary>Multiplie l'échelle (axes locaux du Visual).</summary>
@@ -45,12 +47,17 @@ namespace BlueShift.Feedback
             _scale = Vector3.Scale(_scale, multiplier);
         }
 
-        /// <summary>Ajoute une déformation orientée (AxisMode.Velocity).</summary>
-        public void AddDeformation(Matrix4x4 deformation)
+        /// <summary>
+        /// Axe Velocity : propose une direction (espace monde) pour orienter le Visual.
+        /// Un transform ne sait pas étirer en biais : on tourne le Visual pour que son Z suive la direction,
+        /// puis les sorties étirent sur Z. Une seule orientation est possible : la plus forte déformation gagne.
+        /// </summary>
+        public void SetDirection(Vector3 direction, float strength)
         {
-            // TODO [T3] _deformation = deformation * _deformation.
-            // NB : un transform ne sait pas étirer en biais : on oriente le Visual vers la direction
-            // puis on étire sur Z. Un étirement exact en biais demandera le mode mesh (v0.2).
+            if (direction == Vector3.zero) return;
+            if (strength < _directionStrength) return;
+            _direction = direction;
+            _directionStrength = strength;
         }
 
         /// <summary>Ajoute un décalage de position (tremblement).</summary>
@@ -61,18 +68,27 @@ namespace BlueShift.Feedback
 
         public void EndFrame(in FeedbackContext ctx)
         {
-            // TODO [T3] Appliquer _deformation (AxisMode.Velocity) : orienter le Visual vers la direction puis étirer sur Z.
             if (_visual == null)
             {
                 return;
             }
             _visual.localScale = Vector3.Scale(_baseScale, _scale);
             _visual.localPosition = _basePosition + _offset;
-            _visual.localRotation = _baseRotation;
+
+            if (_direction == Vector3.zero)
+            {
+                _visual.localRotation = _baseRotation;
+            }
+            else
+            {
+                // Le Z du Visual pointe vers la direction : l'étirement sur Z suit le mouvement.
+                _visual.rotation = Quaternion.LookRotation(_direction);
+            }
         }
 
         public void Restore()
         {
+            _direction = Vector3.zero;
             if (_visual == null)
             {
                 return;

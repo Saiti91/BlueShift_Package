@@ -28,6 +28,13 @@ namespace BlueShift.Feedback
             // Poids 0 = aucun effet (1,1,1), poids 1 = effet complet.
             scale = FeedbackMath.WeightScale(scale, weight);
 
+            // Axe Velocity : on donne aussi la direction. L'applier orientera le Visual vers elle,
+            // puis l'étirement se fait sur Z. Force = écart à 1 : la déformation la plus forte choisit l'orientation.
+            if (axis == AxisMode.Velocity)
+            {
+                appliers.Transform.SetDirection(direction, Mathf.Abs(factor - 1f) * weight);
+            }
+
             // On ne modifie pas le Visual ici : l'applier combine toutes les sorties puis écrit une seule fois.
             appliers.Transform.AddScale(scale);
         }

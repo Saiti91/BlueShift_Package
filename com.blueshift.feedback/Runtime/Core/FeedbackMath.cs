@@ -10,7 +10,7 @@ namespace BlueShift.Feedback
         /// Le facteur va sur l'axe choisi ; les deux autres axes valent 1,
         /// ou 1/√facteur si preserveVolume est vrai (l'objet s'amincit quand il s'allonge).
         /// Ex. : axis = Z, factor = 2 → (1, 1, 2) ; avec preserveVolume → (0.71, 0.71, 2).
-        /// AxisMode.Velocity renvoie le même résultat que Z : l'orientation vers la vitesse se fait avec StretchAlong.
+        /// AxisMode.Velocity renvoie le même résultat que Z : l'orientation vers la vitesse est faite par le TransformApplier (il tourne le Visual).
         /// AxisMode.Uniform applique le facteur aux trois axes et ignore preserveVolume.
         /// Un facteur inférieur à 0.01 est ramené à 0.01.
         /// </summary>
