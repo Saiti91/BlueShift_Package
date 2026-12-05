@@ -1,6 +1,3 @@
-// Squelette : champs privés pas encore utilisés -> avertissements masqués. Retirer la ligne une fois implémenté.
-#pragma warning disable CS0169, CS0414, CS0649
-
 using System;
 using UnityEngine;
 
@@ -18,18 +15,28 @@ namespace BlueShift.Feedback
         [Tooltip("Vitesse de retour à la normale (par seconde).")]
         public float recovery = 4f;
 
+        // Écrasement en cours : 0 = forme normale, maxSquash = écrasé au maximum.
         float _squash;
 
         public override void Apply(float value, Vector3 direction, in FeedbackContext ctx, FeedbackAppliers appliers)
         {
-            // TODO [T8] Si value > 0 : _squash = max(_squash, min(value * amount, maxSquash)).
-            // TODO [T8] _squash retombe vers 0 avec recovery * ctx.DeltaTime.
-            // TODO [T8] ApplyFactor(1 - _squash, direction, appliers).
+            // Un choc ne peut qu'augmenter l'écrasement en cours (un petit choc n'annule pas un gros).
+            if(value>0f)
+            {
+                float target = Mathf.Min(value * amount, maxSquash);
+                _squash = Mathf.Max(_squash, target);
+            }
+
+            // Le pic de choc ne dure qu'un pas physique : on le fait retomber doucement pour qu'il soit visible.
+            _squash = Mathf.MoveTowards(_squash, 0f, recovery * ctx.DeltaTime);
+
+            ApplyFactor(1f - _squash, direction, appliers);
         }
 
         public void Trigger(float intensity)
         {
-            // TODO [T8] _squash = max(_squash, intensity * maxSquash).
+            float target = Mathf.Clamp01(intensity) * maxSquash;
+            _squash = Mathf.Max(_squash, target);
         }
 
         public override void Reset()
