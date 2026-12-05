@@ -1,0 +1,21 @@
+# Fins de ligne : normalisées en LF dans le dépôt, adaptées au système à l'extraction.
+* text=auto
+
+# Fichiers Unity en YAML : toujours du texte.
+*.unity text
+*.prefab text
+*.mat text
+*.asset text
+*.meta text
+*.physicsMaterial text
+
+# Binaires : jamais modifiés par git.
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.png binary
+*.jpg binary
+*.psd binary
+*.fbx binary
+*.FBX binary
+*.dll binary
