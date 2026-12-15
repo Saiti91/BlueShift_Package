@@ -23,8 +23,27 @@ namespace BlueShift.Feedback
 
         public override void Initialize(in FeedbackContext ctx)
         {
-            // TODO [T16] PropertyId = Shader.PropertyToID(propertyName).
-            // TODO [T16] Avertir si le matériau n'a pas cette propriété (material.HasProperty).
+            // Calculé une fois : Unity identifie les propriétés de shader par un entier, plus rapide qu'un nom.
+            PropertyId = Shader.PropertyToID(propertyName);
+
+            Material material = GetMaterial(ctx);
+            if (material != null && !material.HasProperty(PropertyId))
+            {
+                Debug.LogWarning($"[BlueShift] {ctx.Root.name} / sortie \"{name}\" : le matériau \"{material.name}\" " +
+                                 $"(shader {material.shader.name}) n'a pas de propriété \"{propertyName}\". La sortie n'aura aucun effet. " +
+                                 "Vérifiez le nom de la propriété (URP Lit : _BaseColor, _EmissionColor).", ctx.Root);
+            }
+        }
+
+        /// <summary>Matériau ciblé (asset partagé, lu seulement), ou null s'il n'existe pas.</summary>
+        protected Material GetMaterial(in FeedbackContext ctx)
+        {
+            if (ctx.Visual == null) return null;
+            Renderer renderer = ctx.Visual.GetComponent<Renderer>();
+            if (renderer == null) return null;
+            Material[] materials = renderer.sharedMaterials;
+            if (materialIndex >= materials.Length) return null;
+            return materials[materialIndex];
         }
     }
 }

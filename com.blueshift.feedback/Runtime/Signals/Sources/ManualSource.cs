@@ -28,9 +28,9 @@ namespace BlueShift.Feedback
 
         public void Reset()
         {
-            Value = 0f;
+            // Retour à l'état de départ, pas à 0 : une jauge configurée à 1 doit revenir à 1.
+            Value = initialValue;
             Direction = Vector3.zero;
-            // TODO [T5] Revenir à initialValue plutôt qu'à 0 ?
         }
 
         /// <summary>Fixe la valeur (appelé par FeedbackController.SetSignalValue).</summary>

@@ -13,7 +13,14 @@ namespace BlueShift.Feedback
 
         public override void Apply(float value, Vector3 direction, in FeedbackContext ctx, FeedbackAppliers appliers)
         {
-            // TODO [T16] appliers.Material.SetColor(materialIndex, PropertyId, gradient.Evaluate(clamp01(value)), blend, weight).
+            // Sécurité : pas d'applier si le controller ne l'a pas créé.
+            if (appliers.Material == null) return;
+
+            // Le dégradé attend une valeur entre 0 et 1 : normaliser le signal avant (NormalizeMapping).
+            Color color = gradient.Evaluate(Mathf.Clamp01(value));
+
+            // On ne touche pas au matériau ici : l'applier combine toutes les sorties puis écrit une seule fois.
+            appliers.Material.SetColor(materialIndex, PropertyId, color, blend, weight);
         }
     }
 }

@@ -53,6 +53,8 @@ namespace BlueShift.Feedback
                 _signalsByName.Add(signal.name, signal);
             }
 
+            WarnMissingSignals();
+
             // Les appliers sont les seuls à modifier le Visual : ils combinent les effets des sorties,
             // les écrivent une fois par frame et savent restaurer l'état d'origine.
             // On ne crée que ceux dont une sortie a besoin (pas de MaterialApplier sans sortie matériau).
@@ -163,47 +165,138 @@ namespace BlueShift.Feedback
 
         // ------------------------------------------------------------------ API publique (phase 4)
 
-        /// <summary>Déclenche une sortie ITriggerable par son nom.</summary>
+        /// <summary>Déclenche une sortie ITriggerable par son nom (ex. Squash, son d'impact).</summary>
         public void Trigger(string outputName, float intensity = 1f)
         {
-            // TODO [T10] Trouver la sortie, vérifier ITriggerable, appeler Trigger, invoquer onTriggered.
-            // TODO [T11] Message d'erreur clair si le nom n'existe pas ou si la sortie n'est pas déclenchable.
+            FeedbackOutput output = FindOutput(outputName, nameof(Trigger));
+            if (output == null) return;
+
+            if (!(output is ITriggerable triggerable))
+            {
+                Debug.LogError($"[BlueShift] {name} : Trigger(\"{outputName}\") impossible, la sortie {output.GetType().Name} " +
+                               "ne se déclenche pas (elle suit seulement son signal). Rien n'est fait. " +
+                               "Déclenchez une sortie comme SquashOutput ou ImpactSoundOutput.", this);
+                return;
+            }
+
+            triggerable.Trigger(intensity);
+            onTriggered.Invoke(outputName, intensity);
         }
 
         /// <summary>Change le poids d'une sortie (0 = sans effet, 1 = plein effet).</summary>
         public void SetWeight(string outputName, float weight)
         {
-            // TODO [T10]
+            FeedbackOutput output = FindOutput(outputName, nameof(SetWeight));
+            if (output == null) return;
+            output.weight = Mathf.Clamp01(weight);
         }
 
         /// <summary>Active ou désactive une sortie.</summary>
         public void SetOutputEnabled(string outputName, bool enabled)
         {
-            // TODO [T10]
+            FeedbackOutput output = FindOutput(outputName, nameof(SetOutputEnabled));
+            if (output == null) return;
+            output.enabled = enabled;
         }
 
-        /// <summary>Fixe la valeur d'un signal dont la source est ManualSource.</summary>
+        /// <summary>Fixe la valeur d'un signal dont la source est ManualSource (vie, stress, charge…).</summary>
         public void SetSignalValue(string signalName, float value)
         {
-            // TODO [T10] Erreur claire si la source n'est pas un ManualSource.
+            Signal signal = FindSignal(signalName, nameof(SetSignalValue));
+            if (signal == null) return;
+
+            if (!(signal.source is ManualSource manual))
+            {
+                string sourceType = signal.source != null ? signal.source.GetType().Name : "aucune";
+                Debug.LogError($"[BlueShift] {name} : SetSignalValue(\"{signalName}\") impossible, la source du signal est {sourceType}. " +
+                               "La valeur est ignorée. Choisissez \"Manual Source\" comme source de ce signal.", this);
+                return;
+            }
+            manual.SetValue(value);
         }
 
-        /// <summary>Lit la valeur courante d'un signal (après mappings).</summary>
+        /// <summary>Lit la valeur courante d'un signal (après mappings), 0 s'il n'existe pas.</summary>
         public float GetSignalValue(string signalName)
         {
-            // TODO [T10]
-            return 0f;
+            Signal signal = FindSignal(signalName, nameof(GetSignalValue));
+            return signal != null ? signal.Value : 0f;
         }
 
         /// <summary>Remet signaux et sorties à zéro et rend à l'objet sa forme et ses matériaux d'origine.</summary>
         public void ResetAll()
         {
-            // TODO [T10]
+            foreach (Signal signal in signals)
+            {
+                signal?.Reset();
+            }
+            foreach (FeedbackOutput output in outputs)
+            {
+                output?.Reset();
+            }
+            _appliers.Restore();
         }
 
-        void OnValidate()
+        // ------------------------------------------------------------------ recherche par nom
+
+        FeedbackOutput FindOutput(string outputName, string caller)
         {
-            // TODO [T11] Signaler les noms en double et les sorties qui lisent un signal inexistant.
+            foreach (FeedbackOutput output in outputs)
+            {
+                if (output != null && output.name == outputName) return output;
+            }
+            Debug.LogError($"[BlueShift] {name} : {caller}(\"{outputName}\") : aucune sortie ne porte ce nom. Rien n'est fait. " +
+                           $"Sorties disponibles : {ListNames(outputs)}.", this);
+            return null;
+        }
+
+        Signal FindSignal(string signalName, string caller)
+        {
+            // Index construit dans Awake ; avant Awake (ou en éditeur), on parcourt la liste.
+            if (signalName != null && _signalsByName.TryGetValue(signalName, out Signal found)) return found;
+            foreach (Signal signal in signals)
+            {
+                if (signal != null && signal.name == signalName) return signal;
+            }
+            Debug.LogError($"[BlueShift] {name} : {caller}(\"{signalName}\") : aucun signal ne porte ce nom. Rien n'est fait. " +
+                           $"Signaux disponibles : {ListNames(signals)}.", this);
+            return null;
+        }
+
+        static string ListNames(List<FeedbackOutput> list)
+        {
+            var names = new List<string>();
+            foreach (FeedbackOutput output in list)
+            {
+                if (output != null) names.Add($"\"{output.name}\"");
+            }
+            return names.Count > 0 ? string.Join(", ", names) : "aucune";
+        }
+
+        static string ListNames(List<Signal> list)
+        {
+            var names = new List<string>();
+            foreach (Signal signal in list)
+            {
+                if (signal != null) names.Add($"\"{signal.name}\"");
+            }
+            return names.Count > 0 ? string.Join(", ", names) : "aucun";
+        }
+
+        /// <summary>
+        /// Signale au lancement les sorties qui lisent un signal inexistant (faute de frappe la plus fréquente).
+        /// Fait au lancement plutôt que dans OnValidate, qui préviendrait à chaque lettre tapée dans l'Inspector.
+        /// </summary>
+        void WarnMissingSignals()
+        {
+            foreach (FeedbackOutput output in outputs)
+            {
+                if (output == null || string.IsNullOrEmpty(output.signal)) continue;
+                if (!_signalsByName.ContainsKey(output.signal))
+                {
+                    Debug.LogWarning($"[BlueShift] {name} : la sortie \"{output.name}\" lit le signal \"{output.signal}\", qui n'existe pas. " +
+                                     $"Elle recevra 0 et n'aura aucun effet. Signaux disponibles : {ListNames(signals)}.", this);
+                }
+            }
         }
     }
 }

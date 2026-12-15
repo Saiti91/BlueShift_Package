@@ -15,8 +15,12 @@ namespace BlueShift.Feedback
 
         public float Map(float input, float deltaTime)
         {
-            // TODO [T6] InverseLerp (non clampé si clamp == false), gérer min == max.
-            return input;
+            // min == max : pas de plage, on ne peut pas diviser par zéro.
+            if (Mathf.Approximately(min, max)) return 0f;
+
+            // Position de input dans la plage : min → 0, max → 1 (au-delà si clamp est faux).
+            float t = (input - min) / (max - min);
+            return clamp ? Mathf.Clamp01(t) : t;
         }
 
         public void Reset()
