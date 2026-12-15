@@ -205,6 +205,87 @@ return subtract ? input - threshold : input;
 
 ---
 
+## Étape 3 bis — Sans Rigidbody : `FrameDeltaSource` et `ImpactSource` sans physique
+
+**Fichiers :** [`Runtime/Signals/Sources/FrameDeltaSource.cs`](com.blueshift.feedback/Runtime/Signals/Sources/FrameDeltaSource.cs), [`Runtime/Signals/Sources/ImpactSource.cs`](com.blueshift.feedback/Runtime/Signals/Sources/ImpactSource.cs)
+
+Un objet animé, déplacé par script ou par un `CharacterController` n'a pas de `linearVelocity` à lire. On **déduit** donc la vitesse de la position : `vitesse = déplacement / temps écoulé`. Les sorties et les appliers ne voient aucune différence : ils reçoivent toujours une valeur et une direction.
+
+| Besoin | Avec Rigidbody | Sans Rigidbody |
+|---|---|---|
+| Vitesse | `RigidbodyVelocitySource` | `FrameDeltaSource` |
+| Choc | `ImpactSource`, `usePhysics` coché | `ImpactSource`, `usePhysics` décoché |
+| Mesuré en | `FixedUpdate` (`UsesPhysicsStep => true`) | `LateUpdate`, via `Signal.Evaluate` (`UsesPhysicsStep => false`) |
+
+### `FrameDeltaSource` : une vitesse moyennée sur plusieurs frames
+
+```csharp
+[Min(1)] public int sampleCount = 5;     // nombre de frames pour la moyenne
+public bool UsesPhysicsStep => false;    // mesuré chaque frame, pas aux pas physiques
+
+Vector3[] _displacements;   // buffer circulaire : déplacement de chaque frame
+float[]   _deltaTimes;      // et sa durée
+int _index;                 // case où écrire la prochaine valeur
+int _filled;                // nombre de cases déjà remplies
+
+public void Sample(in FeedbackContext ctx)
+{
+    Vector3 position = ctx.Root.position;
+    if (!_hasPosition) { _lastPosition = position; _hasPosition = true; return; }   // 1re frame : rien à comparer
+
+    if (ctx.DeltaTime > 0f)                                   // frame de durée 0 (pause) : ignorée
+    {
+        _displacements[_index] = position - _lastPosition;
+        _deltaTimes[_index]    = ctx.DeltaTime;
+        _index  = (_index + 1) % _displacements.Length;       // on boucle sur le tableau
+        _filled = Mathf.Min(_filled + 1, _displacements.Length);
+    }
+    _lastPosition = position;
+
+    Vector3 totalDisplacement = Vector3.zero; float totalTime = 0f;
+    for (int i = 0; i < _filled; i++) { totalDisplacement += _displacements[i]; totalTime += _deltaTimes[i]; }
+
+    Vector3 velocity = totalDisplacement / totalTime;         // somme des déplacements ÷ somme des durées
+    Value = velocity.magnitude;
+    if (velocity.sqrMagnitude > 0.0001f) Direction = velocity.normalized;   // à l'arrêt : on garde la dernière
+}
+```
+
+- **Le buffer circulaire** : un tableau de `sampleCount` cases. On écrit dans la case `_index`, puis on avance ; arrivé au bout, `% Length` revient au début et écrase la plus ancienne. Le tableau contient toujours les N dernières frames, sans rien allouer pendant le jeu.
+- **`_filled`** : au début, le tableau n'est pas plein. On ne fait la moyenne que sur les cases remplies, sinon les zéros du départ feraient baisser la vitesse.
+- **Somme ÷ somme, pas moyenne des vitesses** : une frame longue compte plus qu'une frame courte, ce qui donne la vraie vitesse moyenne même si le framerate varie.
+- **Pourquoi moyenner ?** Mesurée sur une seule frame, la vitesse « tremble » (framerate irrégulier, animation par à-coups). La moyenne lisse ; `sampleCount` plus grand = plus lisse mais réagit plus lentement.
+
+### `ImpactSource` avec `usePhysics` décoché
+
+```csharp
+if (usePhysics) velocity = ctx.Body.linearVelocity;
+else
+{
+    if (ctx.DeltaTime <= 0f) return;                            // pause : pas de division par zéro
+    Vector3 position = ctx.Root.position;
+    if (!_hasPosition) { _previousPosition = position; _hasPosition = true; return; }
+    velocity = (position - _previousPosition) / ctx.DeltaTime;  // vitesse instantanée, NON moyennée
+    _previousPosition = position;
+}
+// puis le même calcul de Δv qu'avec la physique
+```
+
+Ici on **ne moyenne pas** : un choc est un pic d'une frame. Moyenné sur 5 frames, il serait divisé par 5 et arriverait en retard. D'où deux sources différentes : `FrameDeltaSource` (lisse, pour l'étirement) et `ImpactSource` (brute, pour le choc).
+
+> **À retenir :** sans Rigidbody, la vitesse vient du déplacement de la racine. Moyennée pour l'étirement (`FrameDeltaSource`), brute pour le choc (`ImpactSource` sans physique). Le reste du package ne change pas.
+
+**Questions**
+
+1. Avec `sampleCount = 5`, que contient le buffer à la 8e frame ?
+   <details><summary>Réponse</summary>Les déplacements des frames 4 à 8. Les frames 1, 2 et 3 ont été écrasées quand l'index est revenu au début du tableau.</details>
+2. Pourquoi ne pas utiliser `FrameDeltaSource` pour détecter les chocs ?
+   <details><summary>Réponse</summary>La moyenne étale le pic du choc sur plusieurs frames : il serait plus faible et en retard. Un choc se mesure sur une seule frame, avec <code>ImpactSource</code>.</details>
+3. Où ces sources sont-elles testées ?
+   <details><summary>Réponse</summary>Dans <code>Tests/Editor/SourceTests.cs</code> (moyenne, frame de durée 0, choc sans physique) et dans la scène de test du projet <code>Wololo</code>, avec le prefab <code>NoRigidbodyCube</code>.</details>
+
+---
+
 ## Étape 4 — Les sorties de déformation
 
 **Fichiers :** [`Runtime/Outputs/Transform/`](com.blueshift.feedback/Runtime/Outputs/Transform/) — `TransformOutput`, `StretchOutput`, `SquashOutput`
