@@ -101,7 +101,6 @@ GameObject:
   - component: {fileID: 7718817018860939751}
   - component: {fileID: 2335003659641355586}
   - component: {fileID: -5862674163341527781}
-  - component: {fileID: 182718615456084723}
   - component: {fileID: 352537713082473410}
   m_Layer: 0
   m_Name: BallFeedback
@@ -174,23 +173,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &182718615456084723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8501337996661007260}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ac7d761dc0999a44856c56bd1082817, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MaterialChange
-  ballMat: {fileID: 2100000, guid: 2486ed8ad5271ed40bd6c1eb5ed999e6, type: 2}
-  maxSpeed: 50
-  baseColor: {r: 0.69803923, g: 0.69803923, b: 0.69803923, a: 0}
-  highSpeedColor: {r: 0.7735849, g: 0.11311854, b: 0.11311854, a: 0}
-  currentSpeed: 0
 --- !u!114 &352537713082473410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,10 +196,16 @@ MonoBehaviour:
       rid: 1957875758393458702
     mappings:
     - rid: 1957875758393458706
+  - name: VitesseNorm
+    source:
+      rid: 1957875758393458708
+    mappings:
+    - rid: 1957875758393458710
   outputs:
   - rid: 1957875758393458696
   - rid: 1957875758393458698
   - rid: 1957875758393458704
+  - rid: 1957875758393458712
   onTriggered:
     m_PersistentCalls:
       m_Calls: []
@@ -275,3 +263,53 @@ MonoBehaviour:
         volume: 1
         pitchVariation: 0.1
         cooldown: 0.1
+    - rid: 1957875758393458708
+      type: {class: RigidbodyVelocitySource, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        localSpace: 0
+    - rid: 1957875758393458710
+      type: {class: NormalizeMapping, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        min: 0
+        max: 20
+        clamp: 1
+    - rid: 1957875758393458712
+      type: {class: ColorOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
+      data:
+        name: Couleur
+        signal: VitesseNorm
+        enabled: 1
+        weight: 1
+        propertyName: _BaseColor
+        materialIndex: 0
+        blend: 0
+        gradient:
+          serializedVersion: 2
+          key0: {r: 0.7, g: 0.69, b: 0.69, a: 1}
+          key1: {r: 1, g: 0.2, b: 0.1, a: 1}
+          key2: {r: 0, g: 0, b: 0, a: 0}
+          key3: {r: 0, g: 0, b: 0, a: 0}
+          key4: {r: 0, g: 0, b: 0, a: 0}
+          key5: {r: 0, g: 0, b: 0, a: 0}
+          key6: {r: 0, g: 0, b: 0, a: 0}
+          key7: {r: 0, g: 0, b: 0, a: 0}
+          ctime0: 0
+          ctime1: 65535
+          ctime2: 0
+          ctime3: 0
+          ctime4: 0
+          ctime5: 0
+          ctime6: 0
+          ctime7: 0
+          atime0: 0
+          atime1: 65535
+          atime2: 0
+          atime3: 0
+          atime4: 0
+          atime5: 0
+          atime6: 0
+          atime7: 0
+          m_Mode: 0
+          m_ColorSpace: -1
+          m_NumColorKeys: 2
+          m_NumAlphaKeys: 2
