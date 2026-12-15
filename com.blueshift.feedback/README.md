@@ -152,5 +152,5 @@ Déformation des sommets du mesh (flexion, vague, gelée), tremblement et battem
 
 ## Auteurs et licence
 
-Stéphane Vella et Aymeric — hackathon ESGI 4A RVJV.
+Stéphane Vella et Aymeric Dieudonné — hackathon ESGI 4A RVJV.
 Licence MIT, voir [LICENSE.md](LICENSE.md).
