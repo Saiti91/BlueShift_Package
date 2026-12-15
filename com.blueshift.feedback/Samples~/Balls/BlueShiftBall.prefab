@@ -271,7 +271,7 @@ MonoBehaviour:
       type: {class: NormalizeMapping, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
       data:
         min: 0
-        max: 20
+        max: 10
         clamp: 1
     - rid: 1957875758393458712
       type: {class: ColorOutput, ns: BlueShift.Feedback, asm: BlueShift.Feedback}
